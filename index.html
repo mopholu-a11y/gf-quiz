@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How well do you know your gf 💞</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="background-decor">
+    <div class="hearts"></div>
+    <div class="stars"></div>
+  </div>
+
+  <!-- Intro -->
+  <main class="card" id="introPage">
+    <h1>How well do you know your gf 💞</h1>
+    <p class="muted">Let’s see how well you really know your girlfriend 😘</p>
+
+    <label for="cuteName" class="muted">What’s your girlfriend’s cute name?</label>
+    <input id="cuteName" type="text" placeholder="Type her cute name..." autocomplete="off" />
+
+    <button id="startBtn" class="primary">Let’s Go 😜</button>
+  </main>
+
+  <!-- Quiz area -->
+  <main class="card hidden" id="quizPage">
+    <div class="quiz-header">
+      <h2 id="pageTitle">Question</h2>
+      <p id="progressText" class="muted">1 / 3</p>
+    </div>
+
+    <div id="questionWrap" class="fade">
+      <h3 id="questionText"></h3>
+      <div id="choices" class="choices"></div>
+    </div>
+
+    <div class="nav">
+      <button id="prevBtn" class="ghost">Back</button>
+      <button id="nextBtn" class="primary">Next</button>
+    </div>
+  </main>
+
+  <!-- Result page -->
+  <main class="card hidden" id="resultPage">
+    <h2 id="resultTitle">Your Result</h2>
+    <p id="resultMessage" class="muted"></p>
+
+    <div id="sparkleLayer" class="sparkle-layer" aria-hidden="true"></div>
+
+    <div class="result-actions">
+      <button id="restartBtn" class="primary">Try Again 💫</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

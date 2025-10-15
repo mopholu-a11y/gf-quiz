@@ -1,0 +1,205 @@
+/* ---------- Basic + Theme ---------- */
+:root{
+  --pink1: #f9c5d1;
+  --pink2: #ffd6e0;
+  --purple1: #b388ff;
+  --purple2: #c3aed6;
+  --blue1: #a3c4f3;
+  --accent: #9d4edd;
+  --muted: #6b2d84;
+  --card-bg: rgba(255,255,255,0.92);
+  --bubble: #fff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--muted);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,var(--pink1), var(--purple1), var(--blue1));
+  background-size:300% 300%;
+  animation: bgMove 12s ease infinite;
+  overflow:hidden;
+  padding:20px;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ---------- Background hearts + stars (subtle) ---------- */
+.background-decor{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.hearts::before, .hearts::after, .stars::before{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  background: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.25), rgba(255,255,255,0) 40%);
+  filter: blur(30px);
+  transform: rotate(15deg);
+  left:10%;
+  top:6%;
+  opacity:0.6;
+}
+.hearts::after{
+  width:140px;height:140px;left:auto;right:8%;top:60%;opacity:0.45;transform:rotate(-10deg)
+}
+.stars::before{
+  width:120px;height:120px;left:55%;top:18%;opacity:0.5;filter:blur(18px)
+}
+
+/* ---------- Card ---------- */
+.card{
+  z-index:2;
+  width:100%;
+  max-width:520px;
+  background:var(--card-bg);
+  padding:28px;
+  border-radius:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.18);
+  text-align:center;
+  position:relative;
+  transition:transform .28s cubic-bezier(.2,.9,.3,1);
+}
+
+/* Titles */
+h1{margin:0 0 8px;font-size:1.45rem;color: #6b2d84}
+h2{margin:0 0 8px;font-size:1.15rem;color:#5d2d78}
+h3{margin:12px 0 14px;font-size:1.1rem;color:#4b2160}
+
+/* muted text */
+.muted{color:#6e4b7a}
+
+/* Inputs */
+input[type="text"]{
+  width:100%;
+  padding:12px 14px;
+  margin-top:10px;
+  border-radius:12px;
+  border: 2px solid rgba(155,95,200,0.2);
+  font-size:1rem;
+  text-align:center;
+  background:#fff;
+}
+
+/* ---------- Buttons (Bubble style) ---------- */
+button{
+  border: none;
+  border-radius: 999px;
+  padding:10px 18px;
+  cursor: pointer;
+  font-weight:600;
+  min-width:110px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.primary{
+  background: linear-gradient(135deg,#c77dff,#9d4edd);
+  color:white;
+  box-shadow: 0 8px 20px rgba(157,78,221,0.24);
+}
+.ghost{
+  background: transparent;
+  color:var(--muted);
+  border: 1px solid rgba(109,72,155,0.12);
+  box-shadow:none;
+}
+button:active{ transform:scale(.98)}
+button:hover{ transform: scale(1.04)}
+
+/* ---------- Quiz layout ---------- */
+.quiz-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#progressText{font-size:.95rem;color:#77559b}
+
+/* choices as bubble options */
+.choices{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:12px;
+  margin-top:6px;
+  justify-items:center;
+}
+.choice{
+  background:var(--bubble);
+  border-radius:14px;
+  padding:12px 10px;
+  width:100%;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-shadow:0 8px 18px rgba(88,40,130,0.06);
+  cursor:pointer;
+  border: 2px solid transparent;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  user-select:none;
+  font-weight:600;
+}
+.choice:hover{ transform:translateY(-4px); box-shadow:0 14px 26px rgba(88,40,130,0.08)}
+.choice.selected{
+  border-color: rgba(157,78,221,0.28);
+  box-shadow: 0 16px 30px rgba(157,78,221,0.12);
+  transform:translateY(-6px) scale(1.02);
+}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+
+/* hidden */
+.hidden{display:none}
+
+/* fade helpers */
+.fade{ animation: fadeInUp .5s ease both}
+@keyframes fadeInUp{
+  from{opacity:0; transform: translateY(12px)} to{opacity:1; transform:translateY(0)}
+}
+
+/* ---------- Sparkles (gentle) ---------- */
+.sparkle-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:3;
+}
+.sparkle{
+  position:absolute;
+  width:8px;height:8px;
+  background: radial-gradient(circle at 40% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.6) 40%, transparent 70%);
+  border-radius:50%;
+  filter: blur(1px);
+  opacity:0.9;
+  transform: translateY(0) scale(0.85);
+  animation: sparkleFloat 5s linear infinite;
+}
+@keyframes sparkleFloat{
+  0%{ transform: translateY(120%) scale(.6); opacity:0 }
+  10%{ opacity:1; }
+  60%{ opacity:0.9 }
+  100%{ transform: translateY(-120%) scale(1.2); opacity:0 }
+}
+
+/* ---------- result text ---------- */
+#resultMessage{
+  font-size:1.05rem;
+  margin:14px 0 20px;
+  min-height:56px;
+}
+
+/* responsive */
+@media (max-width:420px){
+  .choices{ grid-template-columns: 1fr; }
+  .card{ padding:22px; }
+  button{ min-width:90px; font-size:.95rem }
+}
